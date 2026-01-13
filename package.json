@@ -1,0 +1,12 @@
+{
+  "name": "l910-framework",
+  "description": "фреймворк",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node test.js"
+  },
+  "keywords": ["framework", "nodejs"],
+  "author": "Кисель, Кучук, Пиляй",
+  "license": "MIT"
+}
