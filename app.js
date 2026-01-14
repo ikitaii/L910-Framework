@@ -221,6 +221,220 @@ app.delete('/experiments/:id', async (req, res) => {
   }
 });
 
+app.get('/philosophers', async (req, res) => {
+  try {
+    const philosophers = await FileManager.readJSON('./philosophers.json');
+    res.json(philosophers);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/philosophers/:id', async (req, res) => {
+  try {
+    const philosopher = await FileManager.findById('./philosophers.json', req.params.id);
+    if (philosopher) {
+      res.json(philosopher);
+    } else {
+      res.status(404).json({ error: 'Philosopher not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/philosophers', async (req, res) => {
+  try {
+    const data = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          name: 'string',
+          school: 'string',
+          yearsActive: 'number',
+          isAncient: 'boolean',
+          works: 'array',
+          birthDate: 'date',
+          influence: 'number'
+        });
+    
+    const newPhilosopher = await FileManager.create('./philosophers.json', data);
+    res.status(201).json(newPhilosopher);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.put('/philosophers/:id', async (req, res) => {
+  try {
+    const data = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          name: 'string',
+          school: 'string',
+          yearsActive: 'number',
+          isAncient: 'boolean',
+          works: 'array',
+          birthDate: 'date',
+          influence: 'number'
+        });
+    
+    const updated = await FileManager.update('./philosophers.json', req.params.id, data, true);
+    if (updated) {
+      res.json(updated);
+    } else {
+      res.status(404).json({ error: 'Philosopher not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.patch('/philosophers/:id', async (req, res) => {
+  try {
+    const updates = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          name: 'string',
+          school: 'string',
+          yearsActive: 'number',
+          isAncient: 'boolean',
+          works: 'array',
+          birthDate: 'date',
+          influence: 'number'
+        });
+    
+    updates.patchCount = (updates.patchCount || 0) + 1;
+    const updated = await FileManager.update('./philosophers.json', req.params.id, updates, false);
+    if (updated) {
+      res.json(updated);
+    } else {
+      res.status(404).json({ error: 'Philosopher not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.delete('/philosophers/:id', async (req, res) => {
+  try {
+    const deleted = await FileManager.delete('./philosophers.json', req.params.id);
+    if (deleted) {
+      res.json({ message: 'Philosopher deleted', data: deleted });
+    } else {
+      res.status(404).json({ error: 'Philosopher not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/books', async (req, res) => {
+  try {
+    const books = await FileManager.readJSON('./books.json');
+    res.json(books);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/books/:id', async (req, res) => {
+  try {
+    const book = await FileManager.findById('./books.json', req.params.id);
+    if (book) {
+      res.json(book);
+    } else {
+      res.status(404).json({ error: 'Book not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/books', async (req, res) => {
+  try {
+    const data = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          title: 'string',
+          author: 'string',
+          year: 'number',
+          isTranslated: 'boolean',
+          themes: 'array',
+          publicationDate: 'date',
+          pages: 'number'
+        });
+    
+    const newBook = await FileManager.create('./books.json', data);
+    res.status(201).json(newBook);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.put('/books/:id', async (req, res) => {
+  try {
+    const data = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          title: 'string',
+          author: 'string',
+          year: 'number',
+          isTranslated: 'boolean',
+          themes: 'array',
+          publicationDate: 'date',
+          pages: 'number'
+        });
+    
+    const updated = await FileManager.update('./books.json', req.params.id, data, true);
+    if (updated) {
+      res.json(updated);
+    } else {
+      res.status(404).json({ error: 'Book not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.patch('/books/:id', async (req, res) => {
+  try {
+    const updates = req.body && Object.keys(req.body).length > 0 
+      ? req.body 
+      : RandomGenerator.generateByTypes({
+          title: 'string',
+          author: 'string',
+          year: 'number',
+          isTranslated: 'boolean',
+          themes: 'array',
+          publicationDate: 'date',
+          pages: 'number'
+        });
+    
+    updates.patchCount = (updates.patchCount || 0) + 1;
+    const updated = await FileManager.update('./books.json', req.params.id, updates, false);
+    if (updated) {
+      res.json(updated);
+    } else {
+      res.status(404).json({ error: 'Book not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.delete('/books/:id', async (req, res) => {
+  try {
+    const deleted = await FileManager.delete('./books.json', req.params.id);
+    if (deleted) {
+      res.json({ message: 'Book deleted', data: deleted });
+    } else {
+      res.status(404).json({ error: 'Book not found' });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server started on http://localhost:${PORT}`);
@@ -240,4 +454,15 @@ app.listen(PORT, () => {
   console.log('PUT    /experiments/:id');
   console.log('PATCH  /experiments/:id');
   console.log('DELETE /experiments/:id');
-});
+  console.log('GET    /philosophers');
+  console.log('GET    /philosophers/:id');
+  console.log('POST   /philosophers');
+  console.log('PUT    /philosophers/:id');
+  console.log('PATCH  /philosophers/:id');
+  console.log('DELETE /philosophers/:id');
+  console.log('GET    /books');
+  console.log('GET    /books/:id');
+  console.log('POST   /books');
+  console.log('PUT    /books/:id');
+  console.log('PATCH  /books/:id');
+  console.log('DELETE /books/:id');})
