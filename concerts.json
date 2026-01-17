@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "eventId": "pharaoh-trap-universe",
+    "title": "Pharaoh: TRAP UNIVERSE TOUR",
+    "date": "2024-06-25T20:00:00.000Z",
+    "time": "20:00",
+    "durationMinutes": 150,
+    "venue": "Крокус Сити Холл, Москва",
+    "performerId": "pharaoh-2024",
+    "status": "билеты в продаже",
+    "ticketsAvailable": 875,
+    "priceRange": { "min": 2500, "max": 15000 },
+    "ageRestriction": 18,
+    "notes": ["DJ поддержка", "Мерч-стойка Pharaoh", "Презентация нового альбома"]
+  },
+  {
+    "id": "2",
+    "eventId": "kizaru-drill-show",
+    "title": "Kizaru: DRILL SESSION LIVE",
+    "date": "2024-07-20T19:30:00.000Z",
+    "time": "19:30",
+    "durationMinutes": 140,
+    "venue": "Адреналин Стадиум, Санкт-Петербург",
+    "performerId": "kizaru-2024",
+    "status": "почти распродано",
+    "ticketsAvailable": 120,
+    "priceRange": { "min": 3000, "max": 18000 },
+    "ageRestriction": 18,
+    "notes": ["Специальные гости", "Афтепати", "Эксклюзивный мерч"]
+  }
+]

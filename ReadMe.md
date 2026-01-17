@@ -20,13 +20,28 @@ POST /laboratories
 PUT /laboratories/:id
 PATCH /laboratories/:id
 DELETE /laboratories/:id
-
 GET /experiments
 GET /experiments/:id
 POST /experiments
 PUT /experiments/:id
 PATCH /experiments/:id
 DELETE /experiments/:id
+
+Концерты
+GET /concerts - получить все концерты
+GET /concerts/:id - получить концерт по ID
+POST /concerts - создать новый концерт
+PUT /concerts/:id - полностью обновить концерт
+PATCH /concerts/:id - частично обновить концерт
+DELETE /concerts/:id - удалить концерт
+GET /artists - получить всех артистов
+GET /artists/:id - получить артиста по ID
+POST /artists - создать нового артиста
+PUT /artists/:id - полностью обновить артиста
+PATCH /artists/:id - частично обновить артиста
+DELETE /artists/:id - удалить артиста
+concerts.json - данные концертов
+artists.json - данные артистов
 
 типы данные
 
@@ -38,7 +53,6 @@ DELETE /experiments/:id
 - equipment (array)
 - lastMaintenance (date)
 - location (string)
-
 Эксперименты (experiments.json)
 - title (string)
 - researcher (string)
@@ -48,42 +62,20 @@ DELETE /experiments/:id
 - startDate (date)
 - budget (number)
 
-Философы
-name (string) - имя философа
-school (string) - философская школа
+Концерты(.json)
+title (string) - название концерта
+artist (string) - артист
+date (date) - дата концерта
+venue (string) - место проведения
+capacity (number) - вместимость
+isSoldOut (boolean) - продан ли
+ticketPrice (number) - цена билета
+genre (string) - жанр
+Артисты(.json)
+name (string) - имя артиста
+genre (string) - жанр
 yearsActive (number) - годы активности
-isAncient (boolean) - древний философ
-works (array) - произведения
-birthDate (date) - дата рождения
-influence (number) - уровень влияния
-Философия
-GET /philosophers - получить всех философов
-GET /philosophers/:id - получить философа по ID
-POST /philosophers - создать нового философа
-PUT /philosophers/:id - полностью обновить философа
-PATCH /philosophers/:id - частично обновить философа
-DELETE /philosophers/:id - удалить философа
-GET /books - получить все книги
-GET /books/:id - получить книгу по ID
-POST /books - создать новую книгу
-PUT /books/:id - полностью обновить книгу
-PATCH /books/:id - частично обновить книгу
-DELETE /books/:id - удалить книгу
-
-Философы
-name (string) - имя философа
-school (string) - философская школа
-yearsActive (number) - годы активности
-isAncient (boolean) - древний философ
-works (array) - произведения
-birthDate (date) - дата рождения
-influence (number) - уровень влияния
-
-Книги
-title (string) - название книги
-author (string) - автор
-year (number) - год издания
-isTranslated (boolean) - переведена ли
-themes (array) - темы
-publicationDate (date) - дата публикации
-pages (number) - количество страниц
+isActive (boolean) - активен ли
+albums (array) - альбомы
+formedDate (date) - дата основания
+members (number) - количество участников

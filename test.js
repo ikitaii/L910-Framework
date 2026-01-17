@@ -5,12 +5,11 @@ const tests = [
   { name: 'POST /laboratories', path: '/laboratories', method: 'POST' },
   { name: 'GET /experiments', path: '/experiments' },
   { name: 'POST /experiments', path: '/experiments', method: 'POST' },
-
-  { name: 'GET /philosophers', path: '/philosophers' },
-  { name: 'POST /philosophers', path: '/philosophers', method: 'POST' },
   
-  { name: 'GET /books', path: '/books' },
-  { name: 'POST /books', path: '/books', method: 'POST' }
+  { name: 'GET /concerts', path: '/concerts' },
+  { name: 'POST /concerts', path: '/concerts', method: 'POST' },  
+  { name: 'GET /artists', path: '/artists' },
+  { name: 'POST /artists', path: '/artists', method: 'POST' }
 ]; 
 let completed = 0; 
 tests.forEach(test => {

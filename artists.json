@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "performerId": "pharaoh-2024",
+    "name": "Фараон",
+    "type": "рэп-исполнитель",
+    "genre": "Хип-хоп, трэп",
+    "upcomingShows": ["2024-06-25", "2024-09-15"],
+    "pastShows": ["2023-11-30", "2023-08-20"],
+    "schedule": [
+      { "date": "2024-06-25", "venue": "Крокус Сити Холл", "status": "подтвержден" },
+      { "date": "2024-09-15", "venue": "VK Stadium", "status": "запланирован" }
+    ],
+    "contact": { "email": "booking@pharaoh.com", "phone": "+79161234567" }
+  },
+  {
+    "id": "2",
+    "performerId": "kizaru-2024",
+    "name": "Kizaru",
+    "type": "рэп-исполнитель",
+    "genre": "Трэп, дрилл",
+    "upcomingShows": ["2024-07-20", "2024-10-05"],
+    "pastShows": ["2024-02-18", "2024-01-12"],
+    "schedule": [
+      { "date": "2024-07-20", "venue": "Адреналин Стадиум", "status": "подтвержден" },
+      { "date": "2024-10-05", "venue": "Ледовый дворец", "status": "запланирован" }
+    ],
+    "contact": { "email": "management@kizaru.com", "phone": "+79269876543" }
+  }
+]
